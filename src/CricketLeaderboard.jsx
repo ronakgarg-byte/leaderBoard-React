@@ -46,9 +46,9 @@ function handleAdd() {
       <ul id="item-list">
         {items.map((item, i) => (
           <li key={i}>
-           Name: {item.firstName}  {item.secondName},
-           country: {item.country},
-           Runs: {item.runs}
+           <h2>Name: {item.firstName}  {item.secondName}</h2>
+          <p> country: {item.country}</p>
+           <p>Runs: {item.runs}</p>
           </li>
         ))}
       </ul>
