@@ -48,16 +48,17 @@ function App() {
       }),
     );
   }
-  function decreaseScore(id) {
-    setItems(
-      items.map((item) => {
-        if (item.id === id) {
-          return { ...item, runs: Number(item.runs) - 5 };
-        }
-        return item;
-      }),
-    );
-  }
+ function decreaseScore(id) {
+  setItems(
+    items.map((item) => {
+      if (item.id === id && Number(item.runs) >= 5) {
+        return { ...item, runs: Number(item.runs) - 5 };
+      }
+      return item;
+    })
+  );
+}
+
 
   // return (
   //   <>
@@ -67,7 +68,7 @@ function App() {
     return (
     <div className="min-h-screen bg-slate-100 py-10 px-4">
       <div className=" bg-rebeccapurple p-6 rounded-2xl shadow-lg">
-      <h1 className="text-3xl font-bold text-center !text-black mb-6">
+      <h1 className="font-bold text-center !text-black mb-6">
   🏏 Cricket Leaderboard 🏏
 </h1>
  
@@ -110,7 +111,7 @@ function App() {
         placeholder="Enter Runs"
         onChange={(e) => setRuns(e.target.value)}
       ></input>
-      <button id="add-btn" onClick={handleAdd} className="bg-red-500 text-pink px-5 py-3 rounded-full">
+      <button id="add-btn" onClick={handleAdd} className="bg-red-500 hover:bg-red-600 !text-white font-semibold px-5 py-2.5 rounded-full cursor-pointer ">
         Add
       </button>
       <ul id="item-list">
@@ -118,23 +119,23 @@ function App() {
           .sort((a, b) => b.runs - a.runs)
           .map((item, i) => (
             <li key={item.id} className="flex flex-wrap items-center justify-between bg-slate-50 border border-slate-200 p-4 rounded-xl">
-              <h2>
-                Name: {item.firstName} {item.secondName}
-              </h2>
-              <p> country: {item.country}</p>
-              <p>Runs: {item.runs}</p>
+            <h2 className="!text-black font-bold text-lg">
+  {item.firstName} {item.secondName}
+</h2>
+              <p> {item.country}</p>
+              <p> {item.runs}</p>
               <button id="remove" className="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-3 py-1.5  " onClick={() => removeRecord(item.id)}>
-                Delete
+              🗑️
               </button>
               <span>
                 <button id="scoreadd"className="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-3 py-1.5 cursor-pointer m-2" onClick={() => increaseScore(item.id)}>
-                  +5ADD
+                  +5
                 </button>
                 <button
                   id="scoresubtract" className="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-3 py-1.5 m-2 "
                   onClick={() => decreaseScore(item.id)}
                 >
-                  -5ADD
+                  -5 
                 </button>
               </span>
             </li>
