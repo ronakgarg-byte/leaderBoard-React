@@ -59,9 +59,19 @@ function App() {
     );
   }
 
-  return (
-    <>
-      <input
+  // return (
+  //   <>
+     
+  //   </>
+  // );
+    return (
+    <div className="min-h-screen bg-slate-100 py-10 px-4">
+      <div className=" bg-rebeccapurple p-6 rounded-2xl shadow-lg">
+      <h1 className="text-3xl font-bold text-center !text-black mb-6">
+  🏏 Cricket Leaderboard 🏏
+</h1>
+ 
+        <input className=" border-slate-300 rounded-lg px-3 py-3 bg-white text-black "
         id="firstName"
         type="text"
         value={firstName}
@@ -69,6 +79,8 @@ function App() {
         onChange={(e) => setfirstName(e.target.value.replace(/[0-9]/g, ""))}
       ></input>
       <input
+      className="m-2 border-slate-300 rounded-lg px-3 py-3 bg-white text-black "
+
         id="secondName"
         type="text"
         value={secondName}
@@ -76,6 +88,7 @@ function App() {
         onChange={(e) => setsecondName(e.target.value.replace(/[0-9]/g, ""))}
       ></input>
       <select
+      className=" m-2 border-slate-300 rounded-lg px-3 py-3 bg-white text-slate-800 "
         id="country"
         value={country}
         placeholder="  Select Country "
@@ -90,34 +103,35 @@ function App() {
         <option value="Pakistan">Pakistan</option>
       </select>
       <input
+      className="m-2 border-slate-300 rounded-lg px-3 py-2 bg-white text-slate-800 "
         id="runs"
         type="number"
         value={runs}
         placeholder="Enter Runs"
         onChange={(e) => setRuns(e.target.value)}
       ></input>
-      <button id="add-btn" onClick={handleAdd}>
+      <button id="add-btn" onClick={handleAdd} className="bg-red-500 text-pink px-5 py-3 rounded-full">
         Add
       </button>
       <ul id="item-list">
         {items
           .sort((a, b) => b.runs - a.runs)
           .map((item, i) => (
-            <li key={item.id}>
+            <li key={item.id} className="flex flex-wrap items-center justify-between bg-slate-50 border border-slate-200 p-4 rounded-xl">
               <h2>
                 Name: {item.firstName} {item.secondName}
               </h2>
               <p> country: {item.country}</p>
               <p>Runs: {item.runs}</p>
-              <button id="remove" onClick={() => removeRecord(item.id)}>
+              <button id="remove" className="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-3 py-1.5  " onClick={() => removeRecord(item.id)}>
                 Delete
               </button>
               <span>
-                <button id="scoreadd" onClick={() => increaseScore(item.id)}>
+                <button id="scoreadd"className="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-3 py-1.5 cursor-pointer m-2" onClick={() => increaseScore(item.id)}>
                   +5ADD
                 </button>
                 <button
-                  id="scoresubtract"
+                  id="scoresubtract" className="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-3 py-1.5 m-2 "
                   onClick={() => decreaseScore(item.id)}
                 >
                   -5ADD
@@ -126,7 +140,9 @@ function App() {
             </li>
           ))}
       </ul>
-    </>
+
+      </div>
+    </div>
   );
 }
 
